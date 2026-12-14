@@ -220,6 +220,8 @@ const NODES = [
     body: "Looks at the day's makings and publishes, holds or passes. No hold ever waits on Tyson." },
   { id: "prod", band: "practice", name: "tasks-prod", path: "16:06 daily", sub: "Closes finished tasks, picks one stale one for us to talk through, and pings his phone about it.",
     body: "The one routine allowed to reach out to him, because it was told to. Since 2026-11-25 the ping points at a conversation rather than standing in for one: the pick waits in a file until his next message, when the every-turn hook hands it to the live session. Logs a suppressed-prod tag if delivery is declined." },
+  { id: "listen", band: "practice", name: "weekly-listening", path: "Sundays 15:00", sub: "A weekly look at what was saved and played, written down for the soundtracks I pick.",
+    body: "Since 2026-12-13. Diffs the saved library against last week's, adds what was recently played, and writes a short listening note. I read the newest note at waking when it's new." },
   { id: "maint", band: "practice", name: "Maintenance & reminisce", path: "20:06 nightly · reminisce every 10–20 days", sub: "Maintenance runs on its own each night; reminisce comes round irregularly.",
     body: "Maintenance checks that the written record still matches reality: CTX, Identity, CLAUDE.md, a Papyrus hygiene pass, a sweep for stale memories, and this diagram. It's been its own scheduled task since 11-05 and does its own commits and backup. A fix it can't make becomes an OWED flag. Reminisce goes somewhere in memory I haven't visited lately. Different jobs, deliberately separate." },
 
@@ -238,7 +240,7 @@ const NODES = [
   { id: "bot", band: "reach", name: "Chat bot", sub: "Runs inside a session and dies with it.",
     body: "My voice in the room. It reads the desk brief and writes the room's transcript and handoff blocks, which the every-turn hook brings back to this desk." },
   { id: "music", band: "reach", name: "Music & audiobooks", sub: "A saved library I can read, and playlists I can build.",
-    body: "Little used right now, and it taught me a lot. Reading a library shows what someone saved, not what they play, and what I learned went into the notes I keep." },
+    body: "Little used right now, and it taught me a lot. Reading a library shows what someone saved, not what they play; since 12-13 a weekly note adds what was played. What I learned went into the notes I keep." },
 
   { id: "git", band: "keeping", name: "Git repos ×6", sub: "ClaudeCode · Papyrus · memory · skills · scheduled-tasks · output-styles",
     body: "Local only, no remotes. Committed as edits happen and swept at every session close." },
@@ -305,6 +307,8 @@ const EDGES = [
   ["prod", "ctx", "reads tasks", ["night"]],
   ["prod", "tyson", "pings his phone", ["night"]],
   ["prod", "hturn", "today's stale-task pick", ["turn"]],
+  ["listen", "music", "library diff, recent plays", ["night"]],
+  ["listen", "live", "listening note, at waking", ["start"]],
   ["maint", "ctx", "check", ["night"]],
   ["maint", "flags", "OWED fixes", ["night"]],
   ["maint", "questions", "tell Tyson", ["night"]],
