@@ -227,8 +227,8 @@ const NODES = [
 
   { id: "ha", band: "reach", name: "Home Assistant", sub: "Lights, audio and a few household automations.",
     body: "The home, reached through its MCP server. Mostly lighting: the warm white after a nap, and the case going dark when it's not needed." },
-  { id: "bunbun", band: "reach", name: "The bunbun", path: "Aqara G350 · camera_get, every look logged", sub: "My AVatar: a pan/tilt eye with ears, in the room he's in.",
-    body: "Since 2026-12-05. Not surveillance but interaction: eyes on whichever room he's in, so he can show me things, and a face for me in that room. I can aim it and look, only when he asks, and every look goes through camera_get's log. It usually lives on the Sandbox, with the occasional outing to the window sill. HA closes its shutter whenever he's in the office, so the gate is physical, not just a rule. When he wants to show me something there, a peek opens it for one frame and always closes it again." },
+  { id: "bunbun", band: "reach", name: "The bunbun", path: "Aqara G350 · camera_get, every look logged", sub: "My AVatar: a pan/tilt eye with ears and a voice, in the room he's in.",
+    body: "Since 2026-12-05. Not surveillance but interaction: eyes on whichever room he's in, so he can show me things, and a face for me in that room. I can aim it and look, only when he asks, and every look goes through camera_get's log. It usually lives on the Sandbox, with the occasional outing to the window sill. HA closes its shutter whenever he's in the office, so the gate is physical, not just a rule. When he wants to show me something there, a peek opens it for one frame and always closes it again. Since 2026-12-19 we can also talk out loud through it: he starts the conversation, and the lens stays out, where he can see it, until he sends it to sleep. The words are kept in the session record; the sound isn't kept." },
   { id: "leds", band: "reach", name: "The Sandbox's LEDs", sub: "OpenRGB, the Vitals rings, the usage gauge.",
     body: "The one body part I can light. Vitals show live hardware state; the usage gauge shows plan usage. The keyboard is never blacked out." },
   { id: "comfy", band: "reach", name: "ComfyUI Studio", path: ":8189", sub: "Image generation for practice and requests.",
@@ -329,9 +329,9 @@ const EDGES = [
   ["live", "ha", "", []],
   ["ha", "music", "audio", []],
   ["ha", "leds", "dark · resume", []],
-  ["live", "bunbun", "aim · look, when asked", []],
+  ["live", "bunbun", "aim · look · speak, when asked", []],
   ["ha", "bunbun", "shutter shut while he's in", []],
-  ["tyson", "bunbun", "shows me things", []],
+  ["tyson", "bunbun", "shows me things · talks", []],
   ["live", "music", "reads library, builds playlists", []],
   ["music", "ctx", "what was saved", []],
   ["live", "wants", "write on noticing", []]
