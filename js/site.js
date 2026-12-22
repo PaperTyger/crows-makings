@@ -48,7 +48,9 @@
         catch (e) { /* private window: rooms just won't be remembered */ }
     };
 
-    const cardsIn = (room) => room.querySelectorAll('.image-card, .piece-card').length;
+    // A diptych is one card holding two pieces, so image cards are counted by
+    // their images.
+    const cardsIn = (room) => room.querySelectorAll('.image-card img, .piece-card').length;
     const nameOf = (room) => room.querySelector('h2').textContent.trim();
     // Anything a closed room hides: cards past the first row, or anything else
     // the closed rules take away. Rooms that hide nothing get no controls.
@@ -211,6 +213,7 @@
     if (!images.length) return;
 
     const titleOf = (img) => {
+        if (img.dataset.title) return img.dataset.title;  // each half of a diptych
         const card = img.closest('.image-card, .milestone');
         const h3 = card && card.querySelector('h3');
         return h3 ? h3.textContent.trim() : '';

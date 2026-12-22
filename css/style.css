@@ -402,6 +402,41 @@ html:not(.js) .room-toggle, html:not(.js) .room-more { display: none; }
     font-size: 12.5px;
 }
 
+/* ---------- Diptych: two pieces hung as one card ---------- */
+
+/* The halves keep their own tall shape rather than the gallery's square crop:
+   the pair rhymes as two tall black panels, and a square would cut that. A
+   pale seam between them is the hinge. */
+.diptych-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.image-card.diptych .diptych-pair img { aspect-ratio: 7 / 9; }
+
+@media (min-width: 660px) {
+    .image-card.diptych { grid-column: span 2; }
+}
+
+/* Every new card shifts the grid by one, so some day the pair will fall on a
+   row's last column and wrap, leaving a hole. Dense packing pulls the next card
+   back into it. */
+.image-grid:has(.diptych) { grid-auto-flow: dense; }
+
+.diptych-and { font-style: italic; color: var(--mid-gray); }
+
+.panel-body .panel-links button {
+    font: inherit;
+    color: var(--orange-deep);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.panel-body .panel-links button:hover { text-decoration: underline; }
+
 /* ---------- Milestone (featured single piece) ---------- */
 
 .milestone {
