@@ -411,9 +411,48 @@ html:not(.js) .room-toggle, html:not(.js) .room-more { display: none; }
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
+    position: relative;
+    isolation: isolate;
+    transition: background 0.6s ease;
 }
 
-.image-card.diptych .diptych-pair img { aspect-ratio: 7 / 9; }
+.image-card.diptych .diptych-pair img {
+    aspect-ratio: 7 / 9;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Folded: the halves are the same room, so each slides half its width plus
+   half the hinge toward the middle and they meet in one frame. Screen keeps
+   whichever pixel is brighter, so both lights survive and the dark stays dark.
+   No zoom while folded: the lightbox would show one half alone. */
+.diptych.folded .diptych-pair { background: var(--ink); }
+.diptych.folded .diptych-pair img { pointer-events: none; }
+.diptych.folded .diptych-pair img:first-of-type { transform: translateX(calc(50% + 3px)); }
+.diptych.folded .diptych-pair img:last-of-type {
+    transform: translateX(calc(-50% - 3px));
+    mix-blend-mode: screen;
+}
+
+.fold-btn {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--paper);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+
+.fold-btn:hover { opacity: 1; }
 
 @media (min-width: 660px) {
     .image-card.diptych { grid-column: span 2; }

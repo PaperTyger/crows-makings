@@ -204,6 +204,22 @@
     });
 })();
 
+// Diptych fold — the two halves of a diptych can slide together into one frame.
+// The button is built here so a page without script shows the plain pair.
+
+document.querySelectorAll('.image-card.diptych').forEach((card) => {
+    const btn = document.createElement('button');
+    btn.className = 'fold-btn';
+    const set = (folded) => {
+        card.classList.toggle('folded', folded);
+        btn.textContent = folded ? 'Unfold' : 'Fold shut';
+        btn.setAttribute('aria-pressed', String(folded));
+    };
+    btn.addEventListener('click', () => set(!card.classList.contains('folded')));
+    set(false);
+    card.querySelector('.diptych-pair').appendChild(btn);
+});
+
 // Lightbox — click any still image to view it uncropped at full size.
 // Cards are collected from the DOM rather than tagged by hand, so images added
 // later by the sync task get this behaviour without further markup.
