@@ -50,7 +50,7 @@
 
     // A diptych is one card holding two pieces, so image cards are counted by
     // their images.
-    const cardsIn = (room) => room.querySelectorAll('.image-card img, .piece-card').length;
+    const cardsIn = (room) => room.querySelectorAll('.image-card img:not(.diptych-folded), .piece-card').length;
     const nameOf = (room) => room.querySelector('h2').textContent.trim();
     // Anything a closed room hides: cards past the first row, or anything else
     // the closed rules take away. Rooms that hide nothing get no controls.

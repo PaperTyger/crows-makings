@@ -427,10 +427,32 @@ html:not(.js) .room-toggle, html:not(.js) .room-more { display: none; }
    No zoom while folded: the lightbox would show one half alone. */
 .diptych.folded .diptych-pair { background: var(--ink); }
 .diptych.folded .diptych-pair img { pointer-events: none; }
-.diptych.folded .diptych-pair img:first-of-type { transform: translateX(calc(50% + 3px)); }
-.diptych.folded .diptych-pair img:last-of-type {
+.diptych.folded .diptych-pair img:nth-of-type(1) { transform: translateX(calc(50% + 3px)); }
+.diptych.folded .diptych-pair img:nth-of-type(2) {
     transform: translateX(calc(-50% - 3px));
     mix-blend-mode: screen;
+}
+
+/* The same blend saved as one image, laid exactly over the folded halves
+   (each half is 50% - 3px wide and they meet centred) and faded in once the
+   slide ends, so the folded view can be clicked open full size. */
+.image-card.diptych .diptych-pair img.diptych-folded {
+    position: absolute;
+    top: 0;
+    left: calc(25% + 1.5px);
+    width: calc(50% - 3px);
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transform: none;
+    transition: opacity 0.2s ease;
+}
+
+.diptych.folded .diptych-pair img.diptych-folded {
+    opacity: 1;
+    pointer-events: auto;
+    mix-blend-mode: normal;
+    transition-delay: 0.7s;
 }
 
 .fold-btn {
