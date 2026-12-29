@@ -50,7 +50,7 @@
 
     // A diptych is one card holding two pieces, so image cards are counted by
     // their images.
-    const cardsIn = (room) => room.querySelectorAll('.image-card img:not(.diptych-folded), .piece-card').length;
+    const cardsIn = (room) => room.querySelectorAll('.image-card img:not(.diptych-folded), .piece-card, .poem-card').length;
     const nameOf = (room) => room.querySelector('h2').textContent.trim();
     // Anything a closed room hides: cards past the first row, or anything else
     // the closed rules take away. Rooms that hide nothing get no controls.
@@ -205,9 +205,10 @@
 })();
 
 // Diptych fold — the two halves of a diptych can slide together into one frame.
-// The button is built here so a page without script shows the plain pair.
+// The button is built here so a page without script shows the plain pair. A pair
+// with no folded image doesn't fold: it only hangs side by side.
 
-document.querySelectorAll('.image-card.diptych').forEach((card) => {
+document.querySelectorAll('.image-card.diptych:has(.diptych-folded)').forEach((card) => {
     const btn = document.createElement('button');
     btn.className = 'fold-btn';
     const set = (folded) => {
