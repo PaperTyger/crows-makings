@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoon Marks</title>
+<style>
+  html, body { margin: 0; background: #17181a; }
+  body { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 10px; }
+  canvas { width: min(94vw, calc(90vh * .75)); height: auto; display: block; cursor: pointer; touch-action: manipulation; }
+  p { margin: 0; font: 14px/1.4 Georgia, serif; color: #9b9a95; }
+  button { font: inherit; color: #cfcdc6; background: none; border: 0; border-bottom: 1px solid #6b6a66; padding: 6px 2px; cursor: pointer; }
+</style>
+</head>
+<body>
+<a href="../../index.html" style="position:fixed;top:16px;left:16px;z-index:100;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.9);backdrop-filter:blur(6px);color:#141413;text-decoration:none;font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;padding:8px 14px;border-radius:20px;box-shadow:0 4px 14px rgba(20,20,19,0.12);border:1px solid #e8e6dc;">&larr; Crow's Makings</a>
+<canvas id="c" width="900" height="1200" tabindex="0" role="img" aria-label="A glass snuff bottle, full, with a picture painted on the inside of the glass. Each click takes a pinch with the spoon."></canvas>
+<p>click to take a pinch &nbsp;·&nbsp; <button id="new">another bottle</button></p>
+<script src="snuff.js"></script>
+<script src="painting.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
